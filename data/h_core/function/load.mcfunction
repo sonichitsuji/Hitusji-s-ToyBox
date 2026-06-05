@@ -49,9 +49,6 @@ scoreboard objectives add H.Charge dummy "チャージ"
 ## 限定的
 scoreboard objectives add H.FallendC.Time dummy "重力魔法の経過時間"
 
-# ForwardSpreaderのload処理
-function forward_spreader:core/load
-
 # Deltaのload処理
 function player_motion:internal/technical/load
 

@@ -24,10 +24,11 @@ execute as @e[type=armor_stand,tag=H.Temporaly] store result entity @s Rotation[
 execute as @e[type=armor_stand,tag=H.Temporaly] store result entity @s Rotation[1] float 1 run scoreboard players get $H.Pitch H.Angle.Pitch
 scoreboard players operation $H.Pitch H.Angle.Pitch *= $H-1 H.Const
 
-# アマスタの視線の先に魔法を召喚し、位置を設定　魔法自体はジャッジメントと共通
-execute as @e[type=armor_stand,tag=H.Temporaly] at @s run summon minecraft:armor_stand ^ ^ ^10 {Tags:["H.Magic","H.judgement","H.Life","H.Wait","H.Launch"],Small:1b,NoGravity:1b,Marker:1b,Invisible:1b}
+# アマスタの視線の先に魔法を召喚し、位置を設定　魔法自体はjudgementと共通
+execute as @e[type=armor_stand,tag=H.Temporaly] at @s run summon minecraft:armor_stand ^ ^ ^15 {Tags:["H.Magic","H.judgement","H.Life","H.Wait","H.Launch"],Small:1b,NoGravity:1b,Marker:1b,Invisible:1b}
 execute as @e[type=armor_stand,tag=H.Temporaly] at @s positioned ^ ^ ^10 run function sorcery:particles/judgement_shot
 execute as @n[tag=H.Launch] at @s run rotate @s facing entity @n[type=armor_stand,tag=H.Temporaly] feet
+execute as @n[tag=H.Launch] at @s run function h_core:scatter/ {Spread_angle:8}
 kill @e[type=armor_stand,tag=H.Temporaly]
 
 # 魔法の詳細設定
